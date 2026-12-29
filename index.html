@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Glazy — Small-batch donuts</title>
+    <meta
+      name="description"
+      content="Pick your flavors, peel back the layers in 3D and build your own box of handmade donuts."
+    />
+    <link rel="icon" type="image/svg+xml" href="./mark.svg" />
+    <link rel="preload" as="image" href="./assets/berry.webp" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./main.js"></script>
+  </head>
+  <body id="top">
+    <main>
+      <section class="hero">
+        <header class="wrap">
+          <a class="logo" href="#top"
+            ><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60">
+              <g
+                transform="rotate(-12 30 30)"
+                fill="none"
+                stroke="#500f26"
+                stroke-width="3"
+                stroke-linecap="round"
+              >
+                <circle cx="30" cy="30" r="27" fill="#ff709f" />
+                <circle cx="30" cy="30" r="8" fill="#fff7df" />
+                <path
+                  d="M22 10v5m16-5v5M15 14q15 12 30 0M11 29l3-2m4 14 3 3m11 4 4-1m7-9 3-3"
+                />
+              </g></svg
+            >Glazy</a
+          >
+          <nav id="nav">
+            <a href="#flavors">Flavors</a><a href="#kitchen">In the kitchen</a
+            ><a href="#faq">FAQ</a>
+          </nav>
+          <button class="bag" data-box>
+            <svg
+              class="icon shopping-bag"
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+            >
+              <path d="M4 8h16l1 13H3L4 8Zm4 2V6a4 4 0 1 1 8 0v4" />
+            </svg>
+            My box <span id="count">0</span></button
+          ><button
+            class="toggle"
+            aria-controls="nav"
+            aria-expanded="false"
+            aria-label="Navigation"
+          >
+            <svg class="icon menu" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M2 8h20M2 16h20" /></svg
+            ><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M5 5l14 14M19 5 5 19" />
+            </svg>
+          </button>
+        </header>
+        <div class="stage wrap">
+          <div class="pitch">
+            <h1>Donuts<br />gone <em>wild!</em></h1>
+            <p>
+              Slow-raised dough, real fruit and a little too much frosting. Made
+              by hand every morning.
+            </p>
+            <a class="btn" href="#flavors"
+              >Build a box
+              <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M3 12h18m-7-7 7 7-7 7" /></svg
+            ></a>
+          </div>
+          <div class="feature">
+            <div class="confetti" aria-hidden="true"></div>
+            <img
+              class="hero-ring"
+              src="./assets/berry.webp"
+              alt="Pink strawberry donut with rainbow sprinkles"
+              width="1024"
+              height="1024"
+              fetchpriority="high"
+            />
+            <div class="seal">Fresh<br />daily!</div>
+            <div class="pager">
+              <button aria-label="Previous flavor">
+                <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M3 12h18m-7-7 7 7-7 7" />
+                </svg></button
+              ><strong aria-live="polite">Berry Pop</strong
+              ><button aria-label="Next flavor">
+                <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M3 12h18m-7-7 7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="flavors" class="wrap block">
+        <div class="intro">
+          <div>
+            <span class="script">Pick & mix</span>
+            <h2>Meet the lineup</h2>
+          </div>
+          <button class="btn" data-box>
+            View my box
+            <svg
+              class="icon shopping-bag"
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+            >
+              <path d="M4 8h16l1 13H3L4 8Zm4 2V6a4 4 0 1 1 8 0v4" />
+            </svg>
+          </button>
+        </div>
+        <div class="shelf"></div>
+        <p class="note" role="status"></p>
+      </section>
+      <section id="kitchen">
+        <div class="wrap block explore">
+          <div>
+            <span class="script">From scratch</span>
+            <h2>What’s inside?</h2>
+            <p>Take our Berry Pop apart, one layer at a time.</p>
+            <div class="layers">
+              <button aria-pressed="true"><b>01</b> The dough</button>
+              <p>
+                Wheat flour, butter, milk, eggs and yeast. A slow overnight rise
+                makes those airy pockets under the crust.
+              </p>
+              <button aria-pressed="false"><b>02</b> The glaze</button>
+              <p>
+                Crushed strawberries, powdered sugar and a squeeze of lemon. We
+                dip each ring while it’s still warm.
+              </p>
+              <button aria-pressed="false"><b>03</b> The crunch</button>
+              <p>
+                A shower of rainbow sugar sprinkles lands just before the glaze
+                sets. That’s the crackle in your first bite.
+              </p>
+            </div>
+          </div>
+          <figure class="model">
+            <img src="./assets/berry.webp" loading="lazy" alt="Berry Pop" />
+            <figcaption hidden>
+              <svg class="icon spin" aria-hidden="true" viewBox="0 0 24 24">
+                <path
+                  d="M5 8a8 8 0 0 1 15 3M4 5v4h4m11 7A8 8 0 0 1 4 13m16 6v-4h-4"
+                />
+              </svg>
+              Drag to spin
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="wrap block hands">
+        <figure>
+          <img
+            src="./assets/cut.webp"
+            loading="lazy"
+            alt="Baker shaping a soft dough ring"
+          />
+        </figure>
+        <div>
+          <h2>Roll. Flip.<br />Dip!</h2>
+          <p>
+            We roll out the dough at dawn and cut every ring by hand. Once the
+            rings puff up again, they get a quick fry on each side, a moment to
+            cool and a generous dunk in glaze.
+          </p>
+          <a href="#flavors"
+            >Choose your flavors
+            <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M3 12h18m-7-7 7 7-7 7" /></svg
+          ></a>
+        </div>
+        <figure>
+          <img
+            src="./assets/dip.webp"
+            loading="lazy"
+            alt="Strawberry glaze dripping into a mixing bowl"
+          />
+        </figure>
+      </section>
+      <section id="faq" class="wrap">
+        <h2>Good to know</h2>
+        <div>
+          <details>
+            <summary>Can I mix flavors?</summary>
+            <p>
+              Yes. Choose up to twelve donuts per box. Add the same flavor twice
+              or go for the entire lineup.
+            </p>
+          </details>
+          <details>
+            <summary>What about allergens?</summary>
+            <p>
+              The dough contains wheat, milk and eggs. We use pistachios and
+              chocolate in the same kitchen, so traces of nuts and soy may be
+              present.
+            </p>
+          </details>
+          <details>
+            <summary>How do I keep them fresh?</summary>
+            <p>
+              They’re at their fluffiest on day one. Keep any extras in an
+              airtight container at room temperature and enjoy them the next
+              morning.
+            </p>
+          </details>
+          <details>
+            <summary>Can I place an order?</summary>
+            <p>
+              This is a portfolio concept. You can build a box and download your
+              list. No orders or payments are taken.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <a class="logo" href="#top"
+          ><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60">
+            <g
+              transform="rotate(-12 30 30)"
+              fill="none"
+              stroke="#500f26"
+              stroke-width="3"
+              stroke-linecap="round"
+            >
+              <circle cx="30" cy="30" r="27" fill="#ff709f" />
+              <circle cx="30" cy="30" r="8" fill="#fff7df" />
+              <path
+                d="M22 10v5m16-5v5M15 14q15 12 30 0M11 29l3-2m4 14 3 3m11 4 4-1m7-9 3-3"
+              />
+            </g></svg
+          >Glazy</a
+        ><span>Donut shop concept</span><a href="#top">Back to top ↑</a>
+      </div>
+    </footer>
+    <dialog aria-labelledby="box-title">
+      <button type="button" class="close" aria-label="Close">
+        <svg class="icon close" aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M5 5l14 14M19 5 5 19" />
+        </svg>
+      </button>
+      <h2 id="box-title">My box</h2>
+      <p id="capacity"></p>
+      <div class="items"></div>
+      <div class="total">Total <strong>$0</strong></div>
+      <button id="save" class="btn">
+        Save my box
+        <svg class="icon save" aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5" />
+        </svg></button
+      ><button class="continue">Pick more donuts</button
+      ><small
+        >Concept shop · Download your list for free. No purchase will be
+        made.</small
+      >
+    </dialog>
+  </body>
+</html>
