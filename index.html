@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Glazy — Small-batch donuts</title>
+    <title>Глейзи — пончики ручной работы</title>
     <meta
       name="description"
-      content="Pick your flavors, peel back the layers in 3D and build your own box of handmade donuts."
+      content="Выберите пончики с ягодами, шоколадом или фисташкой. Загляните на кухню и соберите коробку в подарок."
     />
     <link rel="icon" type="image/svg+xml" href="./mark.svg" />
     <link rel="preload" as="image" href="./assets/berry.webp" />
@@ -14,6 +14,9 @@
     <script type="module" src="./main.js"></script>
   </head>
   <body id="top">
+    <div class="bake" aria-hidden="true">
+      <img src="assets/berry.webp" alt="" />Готовим пончики…
+    </div>
     <main>
       <section class="hero">
         <header class="wrap">
@@ -32,26 +35,22 @@
                   d="M22 10v5m16-5v5M15 14q15 12 30 0M11 29l3-2m4 14 3 3m11 4 4-1m7-9 3-3"
                 />
               </g></svg
-            >Glazy</a
+            >Глейзи</a
           >
           <nav id="nav">
-            <a href="#flavors">Flavors</a><a href="#kitchen">In the kitchen</a
-            ><a href="#faq">FAQ</a>
+            <a href="#flavors">Пончики</a><a href="#sets">Наборы</a
+            ><a href="#kitchen">Кухня</a><a href="#faq">Вопросы</a>
           </nav>
           <button class="bag" data-box>
-            <svg
-              class="icon shopping-bag"
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-            >
+            <svg class="icon shop" aria-hidden="true" viewBox="0 0 24 24">
               <path d="M4 8h16l1 13H3L4 8Zm4 2V6a4 4 0 1 1 8 0v4" />
             </svg>
-            My box <span id="count">0</span></button
+            Коробка <span id="count">0</span></button
           ><button
             class="toggle"
             aria-controls="nav"
             aria-expanded="false"
-            aria-label="Navigation"
+            aria-label="Меню"
           >
             <svg class="icon menu" aria-hidden="true" viewBox="0 0 24 24">
               <path d="M2 8h20M2 16h20" /></svg
@@ -62,35 +61,37 @@
         </header>
         <div class="stage wrap">
           <div class="pitch">
-            <h1>Donuts<br />gone <em>wild!</em></h1>
+            <h1><span>Вот это</span><br /><em>пончики!</em></h1>
             <p>
-              Slow-raised dough, real fruit and a little too much frosting. Made
-              by hand every morning.
+              Воздушное тесто, глазурь из настоящих ягод и щедрая горсть
+              посыпки.
             </p>
             <a class="btn" href="#flavors"
-              >Build a box
+              >Собрать коробку
               <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24">
                 <path d="M3 12h18m-7-7 7 7-7 7" /></svg
             ></a>
           </div>
           <div class="feature">
             <div class="confetti" aria-hidden="true"></div>
-            <img
-              class="hero-ring"
-              src="./assets/berry.webp"
-              alt="Pink strawberry donut with rainbow sprinkles"
-              width="1024"
-              height="1024"
-              fetchpriority="high"
-            />
-            <div class="seal">Fresh<br />daily!</div>
+            <button class="taste" aria-label="Состав клубничного пончика">
+              <img
+                class="hero-ring"
+                src="./assets/berry.webp"
+                alt="Пончик с розовой глазурью и разноцветной посыпкой"
+                width="1024"
+                height="1024"
+                fetchpriority="high"
+              />
+            </button>
+            <div class="seal">С пылу<br />с жару!</div>
             <div class="pager">
-              <button aria-label="Previous flavor">
+              <button aria-label="Предыдущий вкус">
                 <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24">
                   <path d="M3 12h18m-7-7 7 7-7 7" />
                 </svg></button
-              ><strong aria-live="polite">Berry Pop</strong
-              ><button aria-label="Next flavor">
+              ><strong aria-live="polite">Клубника</strong
+              ><button aria-label="Следующий вкус">
                 <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24">
                   <path d="M3 12h18m-7-7 7 7-7 7" />
                 </svg>
@@ -102,16 +103,12 @@
       <section id="flavors" class="wrap block">
         <div class="intro">
           <div>
-            <span class="script">Pick & mix</span>
-            <h2>Meet the lineup</h2>
+            <span class="script">Сегодня на витрине</span>
+            <h2>Какой тебе?</h2>
           </div>
           <button class="btn" data-box>
-            View my box
-            <svg
-              class="icon shopping-bag"
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-            >
+            Моя коробка
+            <svg class="icon shop" aria-hidden="true" viewBox="0 0 24 24">
               <path d="M4 8h16l1 13H3L4 8Zm4 2V6a4 4 0 1 1 8 0v4" />
             </svg>
           </button>
@@ -119,60 +116,88 @@
         <div class="shelf"></div>
         <p class="note" role="status"></p>
       </section>
-      <section id="kitchen">
-        <div class="wrap block explore">
+      <section id="sets">
+        <div class="wrap sets block">
+          <figure>
+            <img
+              loading="lazy"
+              src="./assets/gift.webp"
+              alt="Открытая подарочная коробка с шестью разными пончиками"
+            />
+          </figure>
           <div>
-            <span class="script">From scratch</span>
-            <h2>What’s inside?</h2>
-            <p>Take our Berry Pop apart, one layer at a time.</p>
-            <div class="layers">
-              <button aria-pressed="true"><b>01</b> The dough</button>
-              <p>
-                Wheat flour, butter, milk, eggs and yeast. A slow overnight rise
-                makes those airy pockets under the crust.
-              </p>
-              <button aria-pressed="false"><b>02</b> The glaze</button>
-              <p>
-                Crushed strawberries, powdered sugar and a squeeze of lemon. We
-                dip each ring while it’s still warm.
-              </p>
-              <button aria-pressed="false"><b>03</b> The crunch</button>
-              <p>
-                A shower of rainbow sugar sprinkles lands just before the glaze
-                sets. That’s the crackle in your first bite.
-              </p>
-            </div>
+            <span class="script">Для своих</span>
+            <h2>Коробка<br />для компании</h2>
+            <div class="kit-options"></div>
+            <p id="contents" aria-live="polite"></p>
+            <button id="kit" class="btn"></button><small id="kit-note"></small>
+          </div>
+        </div>
+      </section>
+      <section id="kitchen" aria-label="Сборка клубничного пончика">
+        <div class="wrap explore">
+          <div class="ingredients">
+            <span class="script">Клубничный по слоям</span>
+            <h2>Что внутри?</h2>
+            <ol class="layers">
+              <li>
+                <h3>01. Тесто</h3>
+                <p>
+                  Замешиваем муку, яйца, молоко, дрожжи и сливочное масло.
+                  Оставляем на ночь, чтобы мякиш стал пористым.
+                </p>
+              </li>
+              <li>
+                <h3>02. Глазурь</h3>
+                <p>
+                  Протираем клубнику через сито. Добавляем сахарную пудру и
+                  лимонный сок. Тёплое кольцо подхватывает густую глазурь.
+                </p>
+              </li>
+              <li>
+                <h3>03. Посыпка</h3>
+                <p>
+                  Пока глазурь мягкая, рассыпаем по ней цветную сахарную крошку.
+                  Тонкая корочка схватится через пару минут.
+                </p>
+              </li>
+            </ol>
+            <div class="track"><b></b></div>
           </div>
           <figure class="model">
-            <img src="./assets/berry.webp" loading="lazy" alt="Berry Pop" />
+            <img
+              src="./assets/berry.webp"
+              loading="lazy"
+              alt="Готовый клубничный пончик"
+            />
             <figcaption hidden>
               <svg class="icon spin" aria-hidden="true" viewBox="0 0 24 24">
                 <path
                   d="M5 8a8 8 0 0 1 15 3M4 5v4h4m11 7A8 8 0 0 1 4 13m16 6v-4h-4"
                 />
               </svg>
-              Drag to spin
+              Потяни, чтобы повернуть
             </figcaption>
           </figure>
         </div>
       </section>
-      <section class="wrap block hands">
+      <section id="story" class="wrap block hands">
         <figure>
           <img
             src="./assets/cut.webp"
             loading="lazy"
-            alt="Baker shaping a soft dough ring"
+            alt="Формуем кольца вручную"
           />
         </figure>
         <div>
-          <h2>Roll. Flip.<br />Dip!</h2>
+          <h2>Утро<br />в пекарне</h2>
           <p>
-            We roll out the dough at dawn and cut every ring by hand. Once the
-            rings puff up again, they get a quick fry on each side, a moment to
-            cool and a generous dunk in glaze.
+            Пока город спит, раскатываем тесто и вырезаем кольца. Даём им ещё
+            немного подняться, обжариваем с двух сторон и окунаем в глазурь по
+            одному.
           </p>
           <a href="#flavors"
-            >Choose your flavors
+            >К витрине
             <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24">
               <path d="M3 12h18m-7-7 7 7-7 7" /></svg
           ></a>
@@ -181,44 +206,73 @@
           <img
             src="./assets/dip.webp"
             loading="lazy"
-            alt="Strawberry glaze dripping into a mixing bowl"
+            alt="Розовая глазурь стекает с пончика"
           />
         </figure>
       </section>
+      <section class="pairing">
+        <div class="wrap block pair">
+          <div>
+            <span class="script">Для кофейной паузы</span>
+            <h2>Найди пару</h2>
+            <p>Что сегодня в твоей чашке?</p>
+            <div class="drinks">
+              <button>Эспрессо</button><button>Латте</button
+              ><button>Зелёный чай</button>
+            </div>
+          </div>
+          <div class="pick">
+            <img alt="" loading="lazy" src="assets/choco.webp" />
+            <div aria-live="polite">
+              <h3></h3>
+              <p></p>
+              <button class="pair-add"></button>
+            </div>
+          </div>
+        </div>
+      </section>
       <section id="faq" class="wrap">
-        <h2>Good to know</h2>
+        <h2>Частые вопросы</h2>
         <div>
           <details>
-            <summary>Can I mix flavors?</summary>
+            <summary>Можно собрать свой набор?</summary>
             <p>
-              Yes. Choose up to twelve donuts per box. Add the same flavor twice
-              or go for the entire lineup.
+              Да, в коробку поместится до 12 штук. Вкусы можно повторять, а
+              количество менять прямо на витрине или в коробке.
             </p>
           </details>
           <details>
-            <summary>What about allergens?</summary>
+            <summary>Где посмотреть состав?</summary>
             <p>
-              The dough contains wheat, milk and eggs. We use pistachios and
-              chocolate in the same kitchen, so traces of nuts and soy may be
-              present.
+              Нажми на пончик или на «Состав» под ним. В пекарне используются
+              пшеница, молоко, яйца, орехи и соя. В любом вкусе могут быть их
+              следы.
             </p>
           </details>
           <details>
-            <summary>How do I keep them fresh?</summary>
+            <summary>Как добавить открытку?</summary>
             <p>
-              They’re at their fluffiest on day one. Keep any extras in an
-              airtight container at room temperature and enjoy them the next
-              morning.
+              Открой коробку и напиши пару слов в поле для открытки. Подпись
+              сохранится вместе со списком пончиков.
             </p>
           </details>
           <details>
-            <summary>Can I place an order?</summary>
+            <summary>Можно заказать доставку?</summary>
             <p>
-              This is a portfolio concept. You can build a box and download your
-              list. No orders or payments are taken.
+              «Глейзи» — демонстрационный проект. Здесь можно подобрать вкусы и
+              сохранить состав коробки. Оплата и доставка не подключены.
             </p>
           </details>
         </div>
+      </section>
+      <section class="finale">
+        <h2>Оставишь себе<br />или <em>поделишься?</em></h2>
+        <button data-box class="btn">
+          Моя коробка
+          <svg class="icon shop" aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M4 8h16l1 13H3L4 8Zm4 2V6a4 4 0 1 1 8 0v4" />
+          </svg>
+        </button>
       </section>
     </main>
     <footer>
@@ -238,29 +292,55 @@
                 d="M22 10v5m16-5v5M15 14q15 12 30 0M11 29l3-2m4 14 3 3m11 4 4-1m7-9 3-3"
               />
             </g></svg
-          >Glazy</a
-        ><span>Donut shop concept</span><a href="#top">Back to top ↑</a>
+          >Глейзи</a
+        ><span>Концепт пончиковой</span><a href="#top">Наверх ↑</a>
       </div>
     </footer>
-    <dialog aria-labelledby="box-title">
-      <button type="button" class="close" aria-label="Close">
+    <button class="quick" data-box hidden>
+      <svg class="icon shop" aria-hidden="true" viewBox="0 0 24 24">
+        <path d="M4 8h16l1 13H3L4 8Zm4 2V6a4 4 0 1 1 8 0v4" /></svg
+      ><span></span
+      ><svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24">
+        <path d="M3 12h18m-7-7 7 7-7 7" />
+      </svg>
+    </button>
+    <dialog id="detail" aria-labelledby="detail-title">
+      <button type="button" class="close" aria-label="Закрыть">
+        <svg class="icon close" aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M5 5l14 14M19 5 5 19" />
+        </svg></button
+      ><img alt="" />
+      <h2 id="detail-title"></h2>
+      <p id="profile"></p>
+      <h3>Состав</h3>
+      <p id="recipe"></p>
+      <p id="allergy"></p>
+      <div class="detail-qty"></div>
+    </dialog>
+    <dialog id="box" aria-labelledby="box-title">
+      <button type="button" class="close" aria-label="Закрыть">
         <svg class="icon close" aria-hidden="true" viewBox="0 0 24 24">
           <path d="M5 5l14 14M19 5 5 19" />
         </svg>
       </button>
-      <h2 id="box-title">My box</h2>
+      <h2 id="box-title">Моя коробка</h2>
       <p id="capacity"></p>
       <div class="items"></div>
-      <div class="total">Total <strong>$0</strong></div>
+      <label class="letter"
+        >Текст открытки<input
+          placeholder="Например, с днём рождения!"
+          maxlength="120"
+      /></label>
+      <div class="total">Итого <strong>0 ₽</strong></div>
       <button id="save" class="btn">
-        Save my box
+        Сохранить набор
         <svg class="icon save" aria-hidden="true" viewBox="0 0 24 24">
           <path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5" />
         </svg></button
-      ><button class="continue">Pick more donuts</button
+      ><button class="continue">Вернуться к витрине</button
       ><small
-        >Concept shop · Download your list for free. No purchase will be
-        made.</small
+        >Демонстрация. Список скачается на устройство. Заказ не
+        оформляется.</small
       >
     </dialog>
   </body>

@@ -1,16 +1,15 @@
-# Glazy
+# Глейзи
 
-Interactive donut shop with a 3D kitchen and custom box builder. An independent design and development concept by Matvey Satanovskiy.
+Пончики ручной работы. Витрина с составом и аллергенами, подарочные наборы, интерактивная сборка пончика по слоям при прокрутке и подбор к напитку. Содержимое коробки сохраняется в браузере.
 
-[View the site](https://matveysatana.github.io/glazy-donuts/)
+[Открыть сайт](https://matveysatana.github.io/glazy-donuts/)
 
-This is a static demo. The prices and offerings are illustrative. No payments, orders or reservations are processed. The downloadable text file is created entirely in your browser.
+Концепт Матвея Сатановского. Цены и предложения демонстрационные. Сайт ничего не отправляет на сервер, не принимает платежи и не оформляет реальные заказы.
 
-## Running locally
+## Запуск
 
-Serve the project directory with any static HTTP server, for example `python -m http.server 8000`, then open http://localhost:8000. No build or API keys are required.
+Запустите в корне проекта статический HTTP-сервер командой `python -m http.server 8000` и откройте http://localhost:8000. Для GitHub Pages достаточно публикации корня ветки main. Отдельная сборка не требуется.
 
-## Assets
+## Ресурсы
 
-The imagery was generated for this concept. Font files are self-hosted with their licenses in `assets/`. The optional interactive model uses Three.js r180, included under its MIT license in `vendor/`. A product photo remains visible if WebGL 2 is unavailable.
-
+Изображения сгенерированы для проекта. Шрифты и лицензии лежат в папке `assets`. Сцена с пончиком работает на Three.js r180, код библиотеки и лицензия MIT лежат в папке `vendor`. Если WebGL 2 недоступен, остаются фотография и описания всех слоёв.
