@@ -1,3 +1,4 @@
+import { enableRequest, goToRequest } from './request.js';
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -245,7 +246,10 @@ $('.items').innerHTML = flavors
       `<div class="row"><img src="assets/${file}.webp" alt=""><span>${name}<small>${price(cost)} / шт.</small></span>${counter(j)}</div>`,
   )
   .join('');
+let byBox = count() > 1,
+  openedFlavor = 0;
 function update() {
+  syncOrder();
   const n = count();
   $('#count').textContent = n;
   $('#capacity').textContent = n
@@ -263,7 +267,7 @@ function update() {
   $('.total strong').textContent = total(quantities);
   $('.letter').hidden = !n;
   $('.quick span').textContent = 'В коробке ' + n + ' · ' + total(quantities);
-  $('.quick').hidden = !n || !pastHeader;
+  $('.quick').hidden = !n || !pastHeader || atOrder;
   $('#save').disabled = !n;
   $('.pair-add').disabled = n === limit;
   $('.note').textContent =
@@ -280,6 +284,7 @@ function update() {
 function change(j, d) {
   if ((count() >= limit && d > 0) || quantities[j] + d < 0) return;
   quantities[j] += d;
+  if (!count()) byBox = false;
   saveState();
   update();
   if (!reduced.matches)
@@ -303,6 +308,7 @@ document.addEventListener('click', (e) => {
     ).focus();
 });
 function openDetails(j) {
+  openedFlavor = j;
   const [file, name, desc, cost, toppings, extra] = flavors[j];
   $('#detail img').src = 'assets/' + file + '.webp';
   $('#detail img').alt = name;
@@ -348,7 +354,8 @@ const sets = [
   ['На всех', [3, 3, 2, 2, 2]],
 ];
 let activeKit = 1,
-  pastHeader = false;
+  pastHeader = false,
+  atOrder = false;
 $('.kit-options').innerHTML = sets
   .map(
     ([title, list]) =>
@@ -375,6 +382,7 @@ $$('.kit-options button').forEach(
     }),
 );
 $('#kit').onclick = () => {
+  byBox = true;
   quantities = [...sets[activeKit][1]];
   saveState();
   update();
@@ -403,10 +411,109 @@ function pair(j) {
 }
 $$('.drinks button').forEach((btn, j) => (btn.onclick = () => pair(j)));
 pair(0);
+const gift = $('#gift-field input'),
+  letter = $('.letter input');
+const modes = $$('.order-modes button');
+const checkout = $('#checkout');
+const orderFlavors = $('#order-list');
+orderFlavors.innerHTML = flavors
+  .map(
+    ([file, name, , cost], j) =>
+      '<div><img loading="lazy" src="./assets/' +
+      file +
+      '.webp" alt=""><span>' +
+      name +
+      '</span><b>' +
+      price(cost) +
+      '</b>' +
+      counter(j) +
+      '</div>',
+  )
+  .join('');
+// Stepper buttons are shared with the cart and must never submit the form.
+orderFlavors.querySelectorAll('button').forEach((btn) => (btn.type = 'button'));
+gift.oninput = () => {
+  letter.value = gift.value;
+};
+letter.oninput = () => {
+  gift.value = letter.value;
+  if (letter.value) {
+    byBox = true;
+    syncOrder();
+  }
+};
+function syncOrder() {
+  const n = count();
+  $('#order-error').textContent = '';
+  checkout.disabled = !n;
+  $('#one-order').textContent = quantities[openedFlavor]
+    ? 'К оформлению'
+    : 'Добавить и оформить';
+  $('#one-order').disabled = !quantities[openedFlavor] && n === limit;
+  if ($('#one-order').disabled)
+    $('#one-order').textContent = 'Коробка заполнена';
+  modes.forEach((btn, j) =>
+    btn.setAttribute('aria-pressed', j === Number(byBox)),
+  );
+  $('#gift-field').hidden = !byBox;
+  $('.receipt h3').textContent = byBox ? 'Подарочная коробка' : 'Твой заказ';
+  $('#order-summary').textContent = n
+    ? number(n, ['пончик', 'пончика', 'пончиков']) +
+      (byBox ? ' · С открыткой по желанию' : ' · В бумажном пакете')
+    : 'Выбери вкусы и количество';
+  $('.payline strong').textContent = total(quantities);
+}
+modes.forEach(
+  (btn, i) =>
+    (btn.onclick = () => {
+      byBox = !!i;
+      syncOrder();
+    }),
+);
+checkout.onclick = () => {
+  if (count() > 1 || letter.value) byBox = true;
+  syncOrder();
+  goToRequest(cart);
+};
+$('#one-order').onclick = () => {
+  if (!quantities[openedFlavor]) change(openedFlavor, 1);
+  goToRequest(detail);
+};
+enableRequest({
+  validate() {
+    if (count()) return true;
+    $('#order-error').textContent = 'Добавь хотя бы один пончик';
+    $('#order-list [data-inc="1"]').focus();
+    return false;
+  },
+  summary: () =>
+    (byBox ? 'В коробке' : 'Поштучно') +
+    ' · ' +
+    flavors
+      .flatMap(([, name], i) =>
+        quantities[i] ? [name + ' × ' + quantities[i]] : [],
+      )
+      .join(', ') +
+    '\nСамовывоз · ' +
+    $('#pickup').value.toLowerCase() +
+    '\nИтого ' +
+    total(quantities),
+  reset() {
+    quantities.fill(0);
+    byBox = false;
+    gift.value = letter.value = '';
+    saveState();
+    update();
+  },
+});
 update();
 new IntersectionObserver(([e]) => {
   pastHeader = !e.isIntersecting;
-  $('.quick').hidden = !count() || !pastHeader;
+  $('.quick').hidden = !count() || !pastHeader || atOrder;
 }).observe($('.hero'));
-reveal('.intro,.product,.sets>div,.hands>div,.pick,.finale h2');
+new IntersectionObserver(([entry]) => {
+  atOrder = entry.isIntersecting;
+  $('.quick').hidden = !count() || !pastHeader || atOrder;
+}).observe($('#order'));
+reveal('.intro,.product,.sets>div,.hands>div,.pick,.pick-order h2,.receipt');
 initAssembly(reduced);

@@ -1264,14 +1264,6 @@ button[aria-pressed='true'],
   margin-top: 5vw;
   border: 0;
 }
-.finale {
-  text-align: center;
-  padding: 7vw 4vw;
-  background: var(--pink);
-}
-.finale button {
-  margin: 2em auto 0;
-}
 footer {
   padding-bottom: 6em;
 }
@@ -1401,9 +1393,6 @@ footer {
   .stepper {
     gap: 6px;
   }
-  .finale {
-    padding-block: 62px;
-  }
   .quick {
     max-width: 92%;
     font-size: 14px;
@@ -1466,9 +1455,6 @@ footer {
   }
   .about strong {
     font-size: 18px;
-  }
-  .finale h2 {
-    font-size: 36px;
   }
   .hands h2 {
     font-size: 36px;

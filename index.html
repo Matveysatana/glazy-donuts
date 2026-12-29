@@ -11,6 +11,7 @@
     <link rel="icon" type="image/svg+xml" href="./mark.svg" />
     <link rel="preload" as="image" href="./assets/berry.webp" />
     <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./request.css" />
     <script type="module" src="./main.js"></script>
   </head>
   <body id="top">
@@ -259,41 +260,131 @@
           <details>
             <summary>Можно заказать доставку?</summary>
             <p>
-              «Глейзи» — демонстрационный проект. Здесь можно подобрать вкусы и
-              сохранить состав коробки. Оплата и доставка не подключены.
+              Пончики можно забрать в пекарне. Выбери удобное время самовывоза
+              на завтра при оформлении заказа.
             </p>
           </details>
         </div>
       </section>
-      <section class="finale">
-        <h2>Оставишь себе<br />или <em>поделишься?</em></h2>
-        <button data-box class="btn">
-          Моя коробка
-          <svg class="icon shop" aria-hidden="true" viewBox="0 0 24 24">
-            <path d="M4 8h16l1 13H3L4 8Zm4 2V6a4 4 0 1 1 8 0v4" />
+      <section class="inquiry" id="order" aria-label="Заказ пончиков">
+        <form class="wrap" method="dialog" novalidate tabindex="-1">
+          <div class="pick-order">
+            <span class="script">С пылу с жару</span>
+            <h2>Один или <em>коробку?</em></h2>
+            <div class="order-modes">
+              <button type="button" aria-pressed="true">Поштучно</button
+              ><button type="button" aria-pressed="false">В коробке</button>
+            </div>
+            <div id="order-list"></div>
+            <p id="order-error" role="alert" class="field-error"></p>
+          </div>
+          <div class="receipt">
+            <h3>Твой заказ</h3>
+            <p id="order-summary" aria-live="polite"></p>
+            <label id="gift-field" hidden
+              >Текст открытки<input
+                maxlength="120"
+                placeholder="Пара слов для получателя"
+            /></label>
+            <div class="contacts">
+              <label
+                >Имя<input
+                  type="text"
+                  autocomplete="given-name"
+                  required
+                  maxlength="60"
+                  data-contact
+                  aria-describedby="name-hint"
+                  placeholder="Анна" /><span
+                  class="field-error"
+                  id="name-hint"
+                  aria-live="polite"
+                ></span
+              ></label>
+              <label
+                >Электронная почта<input
+                  type="email"
+                  required
+                  autocomplete="email"
+                  inputmode="email"
+                  maxlength="254"
+                  data-contact
+                  aria-describedby="mail-hint"
+                  placeholder="anna@mail.ru" /><span
+                  class="field-error"
+                  id="mail-hint"
+                  aria-live="polite"
+                ></span
+              ></label>
+            </div>
+            <label
+              >Когда заберёшь?<select id="pickup">
+                <option>Завтра, 09:00–12:00</option>
+                <option>Завтра, 12:00–16:00</option>
+                <option>Завтра, 16:00–20:00</option>
+              </select></label
+            >
+            <div class="payline"><span>Итого</span><strong></strong></div>
+            <button type="submit" class="btn">Отправить заказ</button>
+          </div>
+        </form>
+        <div class="sent" hidden role="status">
+          <svg
+            viewBox="0 0 72 72"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="36" cy="36" r="33" />
+            <path d="m22 37 10 10 19-22" />
           </svg>
-        </button>
+          <h2 tabindex="-1">Заказ отправлен!</h2>
+          <p></p>
+          <button type="button" class="btn">Собрать ещё</button>
+        </div>
       </section>
     </main>
-    <footer>
+    <footer class="end">
       <div class="wrap">
-        <a class="logo" href="#top"
-          ><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60">
-            <g
-              transform="rotate(-12 30 30)"
-              fill="none"
-              stroke="#500f26"
-              stroke-width="3"
-              stroke-linecap="round"
-            >
-              <circle cx="30" cy="30" r="27" fill="#ff709f" />
-              <circle cx="30" cy="30" r="8" fill="#fff7df" />
-              <path
-                d="M22 10v5m16-5v5M15 14q15 12 30 0M11 29l3-2m4 14 3 3m11 4 4-1m7-9 3-3"
-              />
-            </g></svg
-          >Глейзи</a
-        ><span>Концепт пончиковой</span><a href="#top">Наверх ↑</a>
+        <div class="sign">
+          <a class="logo" href="#top"
+            ><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60">
+              <g
+                transform="rotate(-12 30 30)"
+                fill="none"
+                stroke="#500f26"
+                stroke-width="3"
+                stroke-linecap="round"
+              >
+                <circle cx="30" cy="30" r="27" fill="#ff709f" />
+                <circle cx="30" cy="30" r="8" fill="#fff7df" />
+                <path
+                  d="M22 10v5m16-5v5M15 14q15 12 30 0M11 29l3-2m4 14 3 3m11 4 4-1m7-9 3-3"
+                />
+              </g></svg
+            >Глейзи</a
+          >
+          <p>Пончики ручной работы</p>
+        </div>
+        <div class="directory">
+          <strong>В пекарне</strong><a href="#flavors">Все вкусы</a
+          ><a href="#sets">Готовые наборы</a><a href="#kitchen">Что внутри</a>
+        </div>
+        <div class="directory">
+          <strong>Как заказать</strong><a href="#story">О пекарне</a
+          ><a href="#faq">Частые вопросы</a><a href="#order">Оформить заказ</a>
+        </div>
+        <a class="up" href="#top" aria-label="Наверх"
+          ><svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
+            <path d="M12 20V4m-7 7 7-7 7 7" /></svg
+        ></a>
+        <div class="endnote">
+          <p>© Глейзи · Концепт</p>
+          <p>Самовывоз с 09:00 до 20:00</p>
+        </div>
       </div>
     </footer>
     <button class="quick" data-box hidden>
@@ -316,6 +407,7 @@
       <p id="recipe"></p>
       <p id="allergy"></p>
       <div class="detail-qty"></div>
+      <button class="btn" id="one-order"></button>
     </dialog>
     <dialog id="box" aria-labelledby="box-title">
       <button type="button" class="close" aria-label="Закрыть">
@@ -332,16 +424,13 @@
           maxlength="120"
       /></label>
       <div class="total">Итого <strong>0 ₽</strong></div>
-      <button id="save" class="btn">
+      <button id="checkout" class="btn">К оформлению</button
+      ><button id="save" class="download">
         Сохранить набор
         <svg class="icon save" aria-hidden="true" viewBox="0 0 24 24">
           <path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5" />
         </svg></button
-      ><button class="continue">Вернуться к витрине</button
-      ><small
-        >Демонстрация. Список скачается на устройство. Заказ не
-        оформляется.</small
-      >
+      ><button class="continue">Вернуться к витрине</button>
     </dialog>
   </body>
 </html>
