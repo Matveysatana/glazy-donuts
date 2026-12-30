@@ -449,3 +449,6 @@ footer.end {
     padding: 28px 20px;
   }
 }
+
+.demo-notice { margin: 1em 0 .5em; font-size: .9rem; font-weight: 650; color: #701c36; }
+.contacts input:disabled { opacity: .8; cursor: default; }

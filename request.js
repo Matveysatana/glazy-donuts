@@ -78,7 +78,7 @@ export function enableRequest({ validate, summary, reset }) {
       return;
     }
     const receipt = summary();
-    submit.textContent = 'Отправляем…';
+    submit.textContent = 'Готовим подтверждение…';
     form.inert = true;
     form.setAttribute('aria-busy', 'true');
     setTimeout(() => {

@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Glazy — handcrafted donuts</title>
+    <meta
+      name="description"
+      content="Choose berry, chocolate or pistachio donuts. Take a look inside our kitchen and build a gift box."
+    />
+    <link rel="alternate" hreflang="ru" href="../" />
+    <link rel="alternate" hreflang="en" href="./" />
+    <link rel="icon" type="image/svg+xml" href="../mark.svg" />
+    <link rel="preload" as="image" href="../assets/berry.webp" />
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="../request.css" />
+    <script type="module" src="./main.js"></script>
+  </head>
+  <body id="top">
+    <div class="bake" aria-hidden="true">
+      <img src="../assets/berry.webp" alt="" />Making donuts…
+    </div>
+    <main>
+      <section class="hero">
+        <header class="wrap">
+          <a class="logo" href="#top"
+            ><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60">
+              <g
+                transform="rotate(-12 30 30)"
+                fill="none"
+                stroke="#500f26"
+                stroke-width="3"
+                stroke-linecap="round"
+              >
+                <circle cx="30" cy="30" r="27" fill="#ff709f" />
+                <circle cx="30" cy="30" r="8" fill="#fff7df" />
+                <path
+                  d="M22 10v5m16-5v5M15 14q15 12 30 0M11 29l3-2m4 14 3 3m11 4 4-1m7-9 3-3"
+                />
+              </g></svg
+            >Glazy</a
+          >
+          <nav id="nav"><a href="../" lang="ru" hreflang="ru" aria-label="Russian version">RU</a>
+            <a href="#flavors">Donuts</a><a href="#sets">Boxes</a
+            ><a href="#kitchen">Kitchen</a><a href="#faq">FAQ</a>
+          </nav>
+          <button class="bag" data-box>
+            <svg class="icon shop" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M4 8h16l1 13H3L4 8Zm4 2V6a4 4 0 1 1 8 0v4" />
+            </svg>
+            Box <span id="count">0</span></button
+          ><button
+            class="toggle"
+            aria-controls="nav"
+            aria-expanded="false"
+            aria-label="Menu"
+          >
+            <svg class="icon menu" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M2 8h20M2 16h20" /></svg
+            ><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M5 5l14 14M19 5 5 19" />
+            </svg>
+          </button>
+        </header>
+        <div class="stage wrap">
+          <div class="pitch">
+            <h1><span>Oh, those</span><br /><em>donuts!</em></h1>
+            <p>
+              Fluffy dough, real berry glaze and a generous handful of sprinkles.
+            </p>
+            <a class="btn" href="#flavors"
+              >Build a box
+              <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M3 12h18m-7-7 7 7-7 7" /></svg
+            ></a>
+          </div>
+          <div class="feature">
+            <div class="confetti" aria-hidden="true"></div>
+            <button class="taste" aria-label="Strawberry donut ingredients">
+              <img
+                class="hero-ring"
+                src="../assets/berry.webp"
+                alt="Donut with pink glaze and colourful sprinkles"
+                width="1024"
+                height="1024"
+                fetchpriority="high"
+              />
+            </button>
+            <div class="seal">Freshly<br />made!</div>
+            <div class="pager">
+              <button aria-label="Previous flavour">
+                <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M3 12h18m-7-7 7 7-7 7" />
+                </svg></button
+              ><strong aria-live="polite">Strawberry</strong
+              ><button aria-label="Next flavour">
+                <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M3 12h18m-7-7 7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="flavors" class="wrap block">
+        <div class="intro">
+          <div>
+            <span class="script">On the shelf today</span>
+            <h2>Which one is yours?</h2>
+          </div>
+          <button class="btn" data-box>
+            My box
+            <svg class="icon shop" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M4 8h16l1 13H3L4 8Zm4 2V6a4 4 0 1 1 8 0v4" />
+            </svg>
+          </button>
+        </div>
+        <div class="shelf"></div>
+        <p class="note" role="status"></p>
+      </section>
+      <section id="sets">
+        <div class="wrap sets block">
+          <figure>
+            <img
+              loading="lazy"
+              src="../assets/gift.webp"
+              alt="Open gift box with six assorted donuts"
+            />
+          </figure>
+          <div>
+            <span class="script">For your favourites</span>
+            <h2>A box<br />to share</h2>
+            <div class="kit-options"></div>
+            <p id="contents" aria-live="polite"></p>
+            <button id="kit" class="btn"></button><small id="kit-note"></small>
+          </div>
+        </div>
+      </section>
+      <section id="kitchen" aria-label="Assembling a strawberry donut">
+        <div class="wrap explore">
+          <div class="ingredients">
+            <span class="script">Strawberry, layer by layer</span>
+            <h2>What's inside?</h2>
+            <ol class="layers">
+              <li>
+                <h3>01. Dough</h3>
+                <p>
+                  We mix flour, eggs, milk, yeast and butter, then leave the dough overnight for a light, airy crumb.
+                </p>
+              </li>
+              <li>
+                <h3>02. Glaze</h3>
+                <p>
+                  We press strawberries through a sieve, add icing sugar and lemon juice, then dip the warm ring in the thick glaze.
+                </p>
+              </li>
+              <li>
+                <h3>03. Sprinkles</h3>
+                <p>
+                  While the glaze is soft, we scatter colourful sugar sprinkles over it. The thin coating sets in a couple of minutes.
+                </p>
+              </li>
+            </ol>
+            <div class="track"><b></b></div>
+          </div>
+          <figure class="model">
+            <img
+              src="../assets/berry.webp"
+              loading="lazy"
+              alt="Finished strawberry donut"
+            />
+            <figcaption hidden>
+              <svg class="icon spin" aria-hidden="true" viewBox="0 0 24 24">
+                <path
+                  d="M5 8a8 8 0 0 1 15 3M4 5v4h4m11 7A8 8 0 0 1 4 13m16 6v-4h-4"
+                />
+              </svg>
+              Drag to rotate
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+      <section id="story" class="wrap block hands">
+        <figure>
+          <img
+            src="../assets/cut.webp"
+            loading="lazy"
+            alt="Shaping rings by hand"
+          />
+        </figure>
+        <div>
+          <h2>Morning<br />at the bakery</h2>
+          <p>
+            While the city sleeps, we roll out the dough and cut the rings. We let them rise a little longer, fry both sides and dip each one in glaze.
+          </p>
+          <a href="#flavors"
+            >Explore flavours
+            <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M3 12h18m-7-7 7 7-7 7" /></svg
+          ></a>
+        </div>
+        <figure>
+          <img
+            src="../assets/dip.webp"
+            loading="lazy"
+            alt="Pink glaze dripping from a donut"
+          />
+        </figure>
+      </section>
+      <section class="pairing">
+        <div class="wrap block pair">
+          <div>
+            <span class="script">For your coffee break</span>
+            <h2>Find your match</h2>
+            <p>What's in your cup today?</p>
+            <div class="drinks">
+              <button>Espresso</button><button>Latte</button
+              ><button>Green tea</button>
+            </div>
+          </div>
+          <div class="pick">
+            <img alt="" loading="lazy" src="../assets/choco.webp" />
+            <div aria-live="polite">
+              <h3></h3>
+              <p></p>
+              <button class="pair-add"></button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="faq" class="wrap">
+        <h2>Frequently asked questions</h2>
+        <div>
+          <details>
+            <summary>Can I build my own box?</summary>
+            <p>
+              Yes, a box holds up to 12 donuts. You can repeat flavours and change quantities on the shelf or in your box.
+            </p>
+          </details>
+          <details>
+            <summary>Where can I see ingredients?</summary>
+            <p>
+              Select a donut or its Ingredients link. We use wheat, milk, eggs, nuts and soy in the bakery; any flavour may contain traces.
+            </p>
+          </details>
+          <details>
+            <summary>How do I add a gift card?</summary>
+            <p>
+              Open your box and write a short message in the gift card field. It will appear with the list of donuts.
+            </p>
+          </details>
+          <details>
+            <summary>Is delivery available?</summary>
+            <p>
+              Donuts are available for bakery pickup. Choose a convenient time for tomorrow in the order preview.
+            </p>
+          </details>
+        </div>
+      </section>
+      <section class="inquiry" id="order" aria-label="Donut order">
+        <form class="wrap" method="dialog" novalidate tabindex="-1">
+          <div class="pick-order">
+            <span class="script">Freshly made</span>
+            <h2>One or <em>a box?</em></h2>
+            <div class="order-modes">
+              <button type="button" aria-pressed="true">Singles</button
+              ><button type="button" aria-pressed="false">In a box</button>
+            </div>
+            <div id="order-list"></div>
+            <p id="order-error" role="alert" class="field-error"></p>
+          </div>
+          <div class="receipt">
+            <h3>Your order</h3>
+            <p id="order-summary" aria-live="polite"></p>
+            <label id="gift-field" hidden
+              >Gift card message<input
+                maxlength="120"
+                placeholder="A few words for the recipient"
+            /></label>
+            <p class="demo-notice" role="note">Demo: no data is sent</p>
+            <div class="contacts">
+              <label
+                >Name<input
+                  type="text"
+                  autocomplete="off" disabled
+                  maxlength="60"
+                  
+                  aria-describedby="name-hint"
+                  placeholder="Anna (example)" /><span
+                  class="field-error"
+                  id="name-hint"
+                  aria-live="polite"
+                ></span
+              ></label>
+              <label
+                >Email<input
+                  type="email"
+                  autocomplete="off" disabled
+                  inputmode="email"
+                  maxlength="254"
+                  
+                  aria-describedby="mail-hint"
+                  placeholder="anna@example.com" /><span
+                  class="field-error"
+                  id="mail-hint"
+                  aria-live="polite"
+                ></span
+              ></label>
+            </div>
+            <label
+              >When will you pick up?<select id="pickup">
+                <option>Tomorrow, 09:00–12:00</option>
+                <option>Tomorrow, 12:00–16:00</option>
+                <option>Tomorrow, 16:00–20:00</option>
+              </select></label
+            >
+            <div class="payline"><span>Total</span><strong></strong></div>
+            <button type="submit" class="btn">Preview confirmation</button>
+          </div>
+        </form>
+        <div class="sent" hidden role="status">
+          <svg
+            viewBox="0 0 72 72"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="36" cy="36" r="33" />
+            <path d="m22 37 10 10 19-22" />
+          </svg>
+          <h2 tabindex="-1">Demo request complete</h2>
+          <p></p>
+          <button type="button" class="btn">Build another</button>
+        </div>
+      </section>
+    </main>
+    <footer class="end">
+      <div class="wrap">
+        <div class="sign">
+          <a class="logo" href="#top"
+            ><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60">
+              <g
+                transform="rotate(-12 30 30)"
+                fill="none"
+                stroke="#500f26"
+                stroke-width="3"
+                stroke-linecap="round"
+              >
+                <circle cx="30" cy="30" r="27" fill="#ff709f" />
+                <circle cx="30" cy="30" r="8" fill="#fff7df" />
+                <path
+                  d="M22 10v5m16-5v5M15 14q15 12 30 0M11 29l3-2m4 14 3 3m11 4 4-1m7-9 3-3"
+                />
+              </g></svg
+            >Glazy</a
+          >
+          <p>Handcrafted donuts</p>
+        </div>
+        <div class="directory">
+          <strong>At the bakery</strong><a href="#flavors">All flavours</a
+          ><a href="#sets">Ready-made boxes</a><a href="#kitchen">What's inside</a>
+        </div>
+        <div class="directory">
+          <strong>How to order</strong><a href="#story">About the bakery</a
+          ><a href="#faq">Frequently asked questions</a><a href="#order">Preview order</a>
+        </div>
+        <a class="up" href="#top" aria-label="Back to top"
+          ><svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
+            <path d="M12 20V4m-7 7 7-7 7 7" /></svg
+        ></a>
+        <div class="endnote">
+          <p>© Glazy · Concept</p>
+          <p>Pickup from 09:00 to 20:00</p>
+        </div>
+      </div>
+    </footer>
+    <button class="quick" data-box hidden>
+      <svg class="icon shop" aria-hidden="true" viewBox="0 0 24 24">
+        <path d="M4 8h16l1 13H3L4 8Zm4 2V6a4 4 0 1 1 8 0v4" /></svg
+      ><span></span
+      ><svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24">
+        <path d="M3 12h18m-7-7 7 7-7 7" />
+      </svg>
+    </button>
+    <dialog id="detail" aria-labelledby="detail-title">
+      <button type="button" class="close" aria-label="Close">
+        <svg class="icon close" aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M5 5l14 14M19 5 5 19" />
+        </svg></button
+      ><img alt="" />
+      <h2 id="detail-title"></h2>
+      <p id="profile"></p>
+      <h3>Ingredients</h3>
+      <p id="recipe"></p>
+      <p id="allergy"></p>
+      <div class="detail-qty"></div>
+      <button class="btn" id="one-order"></button>
+    </dialog>
+    <dialog id="box" aria-labelledby="box-title">
+      <button type="button" class="close" aria-label="Close">
+        <svg class="icon close" aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M5 5l14 14M19 5 5 19" />
+        </svg>
+      </button>
+      <h2 id="box-title">My box</h2>
+      <p id="capacity"></p>
+      <div class="items"></div>
+      <label class="letter"
+        >Gift card message<input
+          placeholder="For example, happy birthday!"
+          maxlength="120"
+      /></label>
+      <div class="total">Total <strong>0 ₽</strong></div>
+      <button id="checkout" class="btn">Order preview</button
+      ><button id="save" class="download">
+        Save box
+        <svg class="icon save" aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5" />
+        </svg></button
+      ><button class="continue">Back to flavours</button>
+    </dialog>
+  </body>
+</html>

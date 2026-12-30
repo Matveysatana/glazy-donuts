@@ -8,6 +8,8 @@
       name="description"
       content="Выберите пончики с ягодами, шоколадом или фисташкой. Загляните на кухню и соберите коробку в подарок."
     />
+    <link rel="alternate" hreflang="en" href="./en/" />
+    <link rel="alternate" hreflang="ru" href="./" />
     <link rel="icon" type="image/svg+xml" href="./mark.svg" />
     <link rel="preload" as="image" href="./assets/berry.webp" />
     <link rel="stylesheet" href="./styles.css" />
@@ -38,7 +40,7 @@
               </g></svg
             >Глейзи</a
           >
-          <nav id="nav">
+          <nav id="nav"><a href="./en/" lang="en" hreflang="en" aria-label="English version">EN</a>
             <a href="#flavors">Пончики</a><a href="#sets">Наборы</a
             ><a href="#kitchen">Кухня</a><a href="#faq">Вопросы</a>
           </nav>
@@ -286,16 +288,16 @@
                 maxlength="120"
                 placeholder="Пара слов для получателя"
             /></label>
+            <p class="demo-notice" role="note">Демо: данные не отправляются</p>
             <div class="contacts">
               <label
                 >Имя<input
                   type="text"
-                  autocomplete="given-name"
-                  required
+                  autocomplete="off" disabled
                   maxlength="60"
-                  data-contact
+                  
                   aria-describedby="name-hint"
-                  placeholder="Анна" /><span
+                  placeholder="Анна (пример)" /><span
                   class="field-error"
                   id="name-hint"
                   aria-live="polite"
@@ -304,13 +306,12 @@
               <label
                 >Электронная почта<input
                   type="email"
-                  required
-                  autocomplete="email"
+                  autocomplete="off" disabled
                   inputmode="email"
                   maxlength="254"
-                  data-contact
+                  
                   aria-describedby="mail-hint"
-                  placeholder="anna@mail.ru" /><span
+                  placeholder="anna@example.com" /><span
                   class="field-error"
                   id="mail-hint"
                   aria-live="polite"
@@ -325,7 +326,7 @@
               </select></label
             >
             <div class="payline"><span>Итого</span><strong></strong></div>
-            <button type="submit" class="btn">Отправить заказ</button>
+            <button type="submit" class="btn">Посмотреть подтверждение</button>
           </div>
         </form>
         <div class="sent" hidden role="status">
@@ -341,7 +342,7 @@
             <circle cx="36" cy="36" r="33" />
             <path d="m22 37 10 10 19-22" />
           </svg>
-          <h2 tabindex="-1">Заказ отправлен!</h2>
+          <h2 tabindex="-1">Демо-заявка завершена</h2>
           <p></p>
           <button type="button" class="btn">Собрать ещё</button>
         </div>
